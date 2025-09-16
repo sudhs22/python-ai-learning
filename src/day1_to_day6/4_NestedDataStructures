@@ -1,0 +1,89 @@
+# =============================================================================================================
+# List of Dictionaries 
+# Dictionary of Lists
+# Nested Dictionaries
+# Accessing and Modifying Nested Structures
+
+users = [
+    {"name":"sudeep", "species":"human", "age": 44},
+    {"name":"casper", "species":"dog", "age": 5},
+    {"name":"chat gpt", "species":"ai", "age": 7}
+]
+
+# Accessing
+print(users[0].get("name"))
+
+# Updating
+users[0]["age"] = 45
+print(f"updated age is {users[0].get("age")}")
+
+# Adding a new user
+users.append({"name":"flash", "species":"spider", "age": 1})
+
+
+for user in users:
+    user["age"] = user["age"] + 1
+    print(f"name is : {user.get("name")} and their age is {user.get("age")}")
+
+
+# Dictionary of Lists =====================================================================================
+# A dictionary where each key maps to a list.
+
+data = {
+    "name" : ["sudeep","casper","flash","chat gpt"],
+    "age" : [44,5,1,7],
+    "city": ["Mumbai", "Bangalore", "Cochin"]
+}
+
+# Accessing Data
+print(data["name"])
+print(data["name"][1])
+data["name"][1] = "caspu"
+#data["city"].append("Trivandrum")
+print(data["city"])
+
+# How do you print the second name in the list?
+print(data["name"][1])
+# How would you add a new name to the list?
+#data["name"].append("Sarojam")
+
+
+#Add a new person: Diana, 28, Bangalore
+data["name"].append("Diana")
+data["age"].append(28)
+data["city"].append("Bangalore")
+
+# Print each person’s full info like:
+#"Name: Alice, Age: 30, City: Delhi"
+
+print(f"printing data ----> {data["age"]}")
+
+
+for count in range(len(data["city"])):
+    print(f" Name : {data["name"][count]} , Age :  {data["age"][count]}, City : {data["city"][count]} ")    
+
+
+
+# Nested Dictionaries =====================================================================================
+# Very useful when modeling structured objects with sub-properties — like a database row, config file, 
+# or JSON object.
+
+students = {
+    "1": {"name":"sudeep", "species":"human", "age": 44},
+    "2" : {"name":"casper", "species":"dog", "age": 5},
+    "3" : {"name":"chat gpt", "species":"ai", "age": 7}
+}
+
+students["1"]["name"] = "sudhs"
+print(students["1"])
+
+students["4"] = {"name":"flash", "species":"spider", "age": 1}
+students["5"] = {"name":"charlie", "species":"human", "age": 65}
+
+print(students["5"]["age"])
+
+
+# Assignment : Print "Roll No: 101, Name: Alice, Grade: A, Age: 20"
+
+for roll_no in students.keys():
+    print(f"Roll No: {roll_no}, Name: {students[roll_no]['name']}, Age: {students[roll_no]['age']} ")
